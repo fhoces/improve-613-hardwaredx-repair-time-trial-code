@@ -1,0 +1,10 @@
+MADE-UP FILES: no number below is a number of the study.
+windows in the event file: 2876; kept: 2792; unfinished: 84; with fallback to rules: 40
+H100: reduction 35.523546 vs second route 35.523546: passed
+TPU: reduction 23.969653 vs second route 23.969653: passed
+H100 n_windows: ours 225 vs printed 225.0 (Section 4.1 and Appendix H): passed (made-up files: not a check of the study)
+TPU n_windows: ours 2567 vs printed 2567.0 (Section 4.1 and Appendix H): passed (made-up files: not a check of the study)
+H100 reduction_pct: ours 35.5 vs printed 18.3 (Table 1, page 8): failed (made-up files: not a check of the study)
+TPU reduction_pct: ours 24.0 vs printed 16.1 (Table 1, page 8): failed (made-up files: not a check of the study)
+H100 se_reduction_pct: ours 5.1 vs printed 7.6 (Table 1 and Appendix H): failed (made-up files: not a check of the study)
+TPU se_reduction_pct: ours 2.4 vs printed 2.6 (Table 1 and Appendix H): failed (made-up files: not a check of the study)

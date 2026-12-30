@@ -1,0 +1,16 @@
+switch	default	alternatives	place in the paper	why the default
+start_event	offline	test_start	Section 2 (the monitoring system takes the machine offline for testing and repairs); Section 4.1	the loop begins when the machine leaves serving
+end_event	return_to_serving	last_test_end; last_repair_end (diagnostics only)	Section 4.1 and Appendix H (time in the loop before returning to serving)	stated in the paper
+install_exclusion	subtract	drop_window; none	Section 4.1 and Appendix H (install time excluded)	removes install time and keeps the window
+arm of a window	machine's assigned arm (intention to treat), never the system that diagnosed	none	Section 4.1 and Appendix H (randomized at the machine level)	a fallback to rules or to manual diagnosis does not move a window to another arm
+fallback_windows	keep	exclude	Section 2 (falls back to rules on service failure); not stated for the trial	follows the assignment
+unfinished	drop	censor (needs trial_end)	not stated	a time to repair is not defined without a return to serving
+trial_start, trial_end	blank (all windows in the file; a window belongs to the period of its start)	any dates	not stated	the period is not printed
+platforms	H100 and TPU, each alone	none	Table 1	reported apart; pooling is not an option in the code
+reduction_base	control: 100 x (1 - mean treatment / mean rules)	treatment (diagnostic only)	Table 1, Section 4.1 (formula not printed)	the usual reading of a reduction against the earlier system
+se_method	delta: 100 x (mT/mC) x sqrt((seT/mT)^2 + (seC/mC)^2)	treatment_only; difference_over_control: 100 x sqrt(seT^2 + seC^2) / mC (added at the second check)	Appendix H (SE of each mean is s/sqrt(n); the combination is not printed)	uses both stated standard errors, arms independent
+sd_ddof	1 (sample standard deviation)	0	Appendix H (sample standard deviation)	stated
+time_unit_hours	1 (hours)	any	not stated	a percent does not depend on it
+column map	inputs/columns.tsv (their_name, our_name)	any	the layout of the records is not printed	points the code at other column names without editing it
+decision rule threshold	0.5, strictly above	any	Section 3.8	stated; not used by the main number
+repair plans by component	read from a file	none	Section 3.8 (one example only)	not printed

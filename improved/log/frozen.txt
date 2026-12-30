@@ -1,0 +1,107 @@
+FROZEN NOTE, study 613, "HardwareDx: A Foundational Graph Model System for Datacenter Machine Repairs"
+(Wen, Markowitz, Gu and others, 2026, arXiv 2611.23398 version 1, 17 November 2026, NeurIPS 2026).
+Paper copy read: sha256 0db886e6e39d12a94309433687b797efd5daf22a444e199636f1ef45f70bc544 (PDF).
+Clock (command date, before any code was written or run): Tue Dec 29 16:10:57 PST 2026
+
+WHAT THIS BUILD IS
+Route 3, code alone. The repair records are private (Appendix D: they cannot be released for security and
+confidentiality reasons). No code of the authors exists (search of 29 December below). Our code goes from
+repair records laid out as the paper describes them to the percent fall in mean time to repair (TTR) by
+platform, with the standard error. It is tested only on made-up files. Made-up data never give a number
+of the study. Target level: 4, mark "our code, never run on the authors' data".
+The graph model is the treatment of the trial, not the step that makes the number. It is not rebuilt: its
+features are in part withheld (Appendix F, some features left out for intellectual property), its final
+settings are not singled out, and the repair plans by component are given only by one example (CPU,
+Section 3.8). Only the faulty-based decision rule of Section 3.8 (threshold 0.5, next action of the
+component's plan) is written, as a separate small step that the main number does not use.
+
+GATE: IS THE STEP THAT MAKES THE NUMBER DESCRIBED?
+Yes. Section 4.1 and Appendix H: TTR, or downtime, is a machine's time out of serving while it is tested,
+diagnosed and repaired, with install time left out; the mean is taken over repair windows in
+each arm; arms are assigned at the machine level (TPU 20 percent, H100 50 percent to HardwareDx, the rest
+to the rules system); 225 H100 and 2,567 TPU repair windows; standard error of a mean TTR = s / sqrt(n),
+s the sample standard deviation and n the number of repair windows. Not printed: the formula of the
+percent reduction and of its standard error, the trial period, cases left out. These are inputs or
+parameters of stated steps (precedents 1892, 3485), not unstated steps, so the build goes on at 4.
+
+MAIN NUMBER (target for whoever has the records; read already, from Table 1, page 8, and Appendix H)
+Mean TTR reduction, H100: 18.3% +/- 7.6% (one standard error). TPU: 16.1% +/- 2.6%.
+Side numbers in the same table, not rebuilt: QA delivery reduction 28.3% +/- 10.7% (H100), 25.1% +/- 2.5%
+(TPU) (the service level percentile is not printed); automated diagnostic share 93.9% (+10.7) and
+82.8% (+9.9). First gates on real records: 225 H100 windows and 2,567 TPU windows.
+Already seen before this note: all numbers above, and nothing else; no result of ours exists.
+
+MATCH RULE (frozen in these words): within 4 percent in levels and the same direction; AND, when the number
+has one or two digits or the band would also pass a wrong variant or "no effect", it must round to the
+printed digits. Both conditions hold together. Here 18.3 and 16.1 have three digits; a 4 percent band
+(17.57 to 19.03; 15.46 to 16.74) also passes nearby variants (for example the reduction against the
+treatment mean), so the result must also round to 18.3 and 16.1 at one decimal. The standard errors are
+reported beside them and must round to 7.6 and 2.6. Agreement between two of our own computations: less
+than 0.000005 apart.
+
+INPUTS EXPECTED (not available; the layout is ours, from the paper's description of the loop, Section 2
+and Figure 1): (1) an event file, one row per event of a repair window: window_id, machine_id, platform,
+event, time, system. Events: offline (monitoring takes the machine out of serving), install_start,
+install_end, test_start, test_end, diagnosis, repair_start, repair_end, manual_diagnosis,
+return_to_serving. system = the system that made a diagnosis (hardwaredx, rules, manual), blank for other
+events. (2) an assignment file, one row per machine: machine_id, platform, arm (hardwaredx or rules).
+A column map (inputs/columns.tsv) points the code at other names without editing the code.
+
+CHOICES LEFT OPEN BY THE PAPER (switch name = default; reason; all in code/settings.json)
+1. start_event = offline. The loop begins when monitoring takes the machine offline (Section 2: the
+   monitoring system takes the machine offline to undergo testing and repairs). Alternative: test_start.
+2. end_event = return_to_serving (Section 4.1 and Appendix H: "before returning to serving").
+   Alternative: last test_end.
+3. install_exclusion = subtract every install interval inside a window (Section 4.1: excluding install
+   time). Alternatives: drop windows with an install; none.
+4. arm_source = machine assignment file, intention to treat (Section 4.1: traffic is randomized at the
+   machine level). A window whose diagnosis fell back to rules (service failure, Section 2) or went to
+   manual diagnosis stays in its machine's arm. Alternative: exclude windows with any fallback (a
+   per-protocol reading). The system column is never used to set the arm.
+5. unfinished = drop windows with no return to serving (not stated; a TTR is not defined for them).
+   Alternative: censor at the end of the trial period.
+6. trial_period = all windows in the file, a window belongs to the period of its start event.
+   Settings take a start and an end date, blank by default, because the period is not stated.
+7. platform_groups = H100 and TPU each alone (Table 1 reports them apart); never pooled.
+8. reduction = 1 - mean_TTR(hardwaredx) / mean_TTR(rules), in percent (the usual reading of "reduced mean
+   TTR by"). Alternative printed only as a diagnostic: against the treatment mean.
+9. se_method = delta method on the ratio of two independent means, each with SE s/sqrt(n) as in
+   Appendix H: SE = 100 * (m_T/m_C) * sqrt((se_T/m_T)^2 + (se_C/m_C)^2). Alternative: se_T/m_C only.
+   The paper states the SE of each mean, not how the two were combined.
+10. s = sample standard deviation with n-1.
+11. time unit = hours (a percent does not depend on it).
+12. Checks that stop the run: a window id in more than one machine or arm; a machine in both arms; a
+    window without its start or end event; an end before a start; a negative duration after install
+    exclusion; a platform other than those in the settings.
+
+TESTS THAT MUST FAIL (planted errors, each run on made-up files against the generator's own truth file,
+which holds true window durations; no printed target is in the generator)
+a. a repair counted in both arms (arm taken per diagnosis from the system column, so a window with a
+   fallback is counted in both arms);
+b. downtime measured from the wrong event (test_start in place of offline) and to the wrong event
+   (last repair_end in place of return_to_serving);
+c. install time not excluded;
+d. GPU and TPU pooled;
+e. a mean of percentages in place of a percent of means (weekly reductions averaged);
+f. SE with the population standard deviation, or of the treatment mean alone.
+Made-up files: sizes as in the paper (225 H100, 2,567 TPU windows; 50 and 20 percent of machines to
+HardwareDx), several windows per machine, fallbacks and manual diagnoses, some installs, some unfinished
+windows, effects that vary by week. Effects drawn by the generator, unrelated to the printed numbers.
+
+SEARCH FOR MATERIALS (29 December 2026, 6 requests): gh search repos "HardwareDx": none; "datacenter
+machine repairs graph": none; "DrWatson datacenter": none. DataCite search for the study: no candidate.
+arXiv API: version 1 only (17 November 2026). NeurIPS poster page: no code, data or supplement link.
+
+ADDED AT THE SECOND CHECK (Tue Dec 29 16:25:20 PST 2026), by the checking helper; nothing above was changed.
+- se_method gets a third value, difference_over_control: 100 x sqrt(seT^2 + seC^2) / mC (the standard error of the
+  difference of the two means, over the rules mean, ignoring the noise in the denominator). It is another usual reading of
+  "the SE of a percent fall" when only the SE of each mean is stated. The default stays delta. On made-up seed 1 it moves
+  the H100 SE from 5.07 to 6.62. Diagnostic only.
+- Tests added: the trial period (weeks 4 to 10), windows with a fallback left out, and windows with an install left out,
+  each against the generator's truth restricted the same way. Three planted errors of the checker (period filtered on the
+  window's end, manual windows counted as fallbacks, drop_window keeping windows with one install) passed the earlier tests
+  and fail these. The default main number does not move.
+- Not tested: unfinished = censor (a diagnostic switch; the truth file holds no censored durations).
+
+NOTE ON THIS COPY (29 December 2026): for the public repository, one passage of the paper that this note followed
+closely was put in other words (the definition of TTR under GATE). Nothing else was changed.

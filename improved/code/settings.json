@@ -1,0 +1,20 @@
+{
+  "_note": "Every choice the paper leaves open. Places in the paper are in out/choices.tsv and log/frozen.txt.",
+  "start_event": "offline",
+  "end_event": "return_to_serving",
+  "install_exclusion": "subtract",
+  "fallback_windows": "keep",
+  "unfinished": "drop",
+  "trial_start": "",
+  "trial_end": "",
+  "platforms": [
+    "H100",
+    "TPU"
+  ],
+  "reduction_base": "control",
+  "se_method": "delta",
+  "sd_ddof": 1,
+  "time_unit_hours": 1.0,
+  "treatment_arm": "hardwaredx",
+  "control_arm": "rules"
+}

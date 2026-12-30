@@ -1,0 +1,7 @@
+platform	measure	target	digits	place
+H100	n_windows	225	0	Section 4.1 and Appendix H
+TPU	n_windows	2567	0	Section 4.1 and Appendix H
+H100	reduction_pct	18.3	1	Table 1, page 8
+TPU	reduction_pct	16.1	1	Table 1, page 8
+H100	se_reduction_pct	7.6	1	Table 1 and Appendix H
+TPU	se_reduction_pct	2.6	1	Table 1 and Appendix H

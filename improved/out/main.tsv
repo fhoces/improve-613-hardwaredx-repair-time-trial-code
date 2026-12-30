@@ -1,0 +1,3 @@
+platform	n_windows	n_treatment	n_control	mean_ttr_treatment	mean_ttr_control	se_mean_treatment	se_mean_control	reduction_pct	se_reduction_pct
+H100	225	112	113	29.920203	46.404853	1.664789	2.581564	35.523546	5.073098
+TPU	2567	539	2028	28.601676	37.618763	0.804207	0.544506	23.969653	2.404409

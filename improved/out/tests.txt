@@ -1,0 +1,23 @@
+seed 1: chain vs truth, largest gap 3.55e-15: passed
+seed 2: chain vs truth, largest gap 1.07e-14: passed
+seed 3: chain vs truth, largest gap 7.11e-15: passed
+planted b1 downtime from the wrong start event (test_start): caught (largest gap 3.3039; largest gap in reduction_pct 2.9220)
+planted b2 downtime to the wrong end event (last repair_end): caught (largest gap 847.0000; largest gap in reduction_pct 3.0265)
+planted b3 downtime to the wrong end event (last test_end): caught (largest gap 77.0000; largest gap in reduction_pct 1.8182)
+planted c  install time not excluded: caught (largest gap 1.9572; largest gap in reduction_pct 0.6524)
+planted f1 standard deviation with n in place of n-1: caught (largest gap 0.0226; largest gap in se_reduction_pct 0.0226)
+planted f2 standard error of the treatment mean alone: caught (largest gap 1.4856; largest gap in se_reduction_pct 1.4856)
+planted -- reduction against the treatment mean: caught (largest gap 19.5718; largest gap in reduction_pct 19.5718)
+planted -- windows with a fallback left out: caught (largest gap 33.0000; largest gap in reduction_pct 3.3226)
+planted -- standard error of the difference of means over the rules mean: caught (largest gap 1.5465; largest gap in se_reduction_pct 1.5465)
+planted a  a repair counted in both arms: caught (stopped: a window is counted in more than one arm, or has no arm)
+planted d  GPU and TPU pooled: caught (largest gap 2567.0000; in reduction_pct 11.2238)
+planted e  mean of weekly percentages: caught (largest gap 2.3283; in reduction_pct 2.3283)
+planted g1 a window in both arms: caught (stopped: window in more than one machine_id: ['w000350'])
+planted g2 a machine in both arms: caught (stopped: machine in both arms: ['h100-m00000'])
+planted g3 a window with no offline event: caught (stopped: window w000350: no offline event)
+switch trial period of weeks 4 to 10 (filter on the window's start): chain vs truth: passed (largest gap 3.55e-15)
+switch windows with a fallback to rules left out: chain vs truth: passed (largest gap 3.55e-15)
+switch windows with an install left out: chain vs truth: passed (largest gap 3.55e-15)
+decision rule (threshold strictly above 0.5, next untried action): passed
+ALL PASSED
